@@ -1,0 +1,43 @@
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+# ==============================================================================
+# Yazi Configuration — Clean Layout & Fast Previews (Yazi 26.x)
+# ==============================================================================
+
+[mgr]
+ratio          = [ 1, 4, 3 ]
+sort_by        = "natural"
+sort_sensitive = false
+sort_reverse   = false
+sort_dir_first = true
+sort_translit  = false
+sort_fallback  = "alphabetical"
+linemode       = "size"
+show_hidden    = false
+show_symlink   = true
+scrolloff      = 5
+mouse_events   = [ "click", "scroll", "drag" ]
+
+[preview]
+wrap          = "no"
+tab_size      = 2
+max_width     = 1000
+max_height    = 1000
+image_delay   = 20
+image_filter  = "triangle"
+image_quality = 80
+
+[opener]
+edit = [
+	{ run = '${EDITOR:-vim} %s', desc = "$EDITOR", block = true,  for = "unix" },
+	{ run = 'code %s',           desc = "VS Code", orphan = true, for = "unix" },
+]
+play = [
+	{ run = 'kew play %s',       desc = "Play in kew", block = true, for = "unix" },
+]
+
+[open]
+prepend_rules = [
+	{ url = "*.xlsx", use = "open" },
+	{ url = "*.html", use = "open" },
+	{ mime = "audio/*", use = "play" },
+]

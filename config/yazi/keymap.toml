@@ -1,0 +1,18 @@
+#:schema https://yazi-rs.github.io/schemas/keymap.json
+# ==============================================================================
+# Yazi Keymaps — Minimal Quality-of-Life Additions (inherits all defaults)
+# ==============================================================================
+
+[mgr]
+prepend_keymap = [
+	# Toggle hidden files (alongside built-in '.')
+	{ on = "<C-h>", run = "hidden toggle", desc = "Toggle hidden files" },
+
+	# Quick directory jumps
+	{ on = [ "g", "h" ], run = "cd ~",           desc = "Go to Home" },
+	{ on = [ "g", "c" ], run = "cd ~/.config",   desc = "Go to ~/.config" },
+	{ on = [ "g", "d" ], run = "cd ~/Downloads", desc = "Go to ~/Downloads" },
+
+	# Open an interactive shell in the current directory
+	{ on = "!", run = 'shell "$SHELL" --block', desc = "Open shell here" },
+]

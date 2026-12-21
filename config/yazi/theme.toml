@@ -1,0 +1,200 @@
+#:schema https://yazi-rs.github.io/schemas/theme.json
+# ==============================================================================
+# Yazi Theme — Catppuccin Mocha (Yazi 26.x Native Schema)
+# ==============================================================================
+
+[app]
+overall = {}
+
+[mgr]
+cwd = { fg = "#94e2d5", bold = true }
+
+# Find
+find_keyword  = { fg = "#f9e2af", bold = true, italic = true, underline = true }
+find_position = { fg = "#f5c2e7", bg = "reset", bold = true, italic = true }
+
+# Symlink
+symlink_target = { fg = "#89dceb", italic = true }
+
+# Markers
+marker_copied   = { fg = "#a6e3a1", bg = "#a6e3a1" }
+marker_cut      = { fg = "#f38ba8", bg = "#f38ba8" }
+marker_marked   = { fg = "#94e2d5", bg = "#94e2d5" }
+marker_selected = { fg = "#f9e2af", bg = "#f9e2af" }
+marker_symbol   = "│"
+
+# Count badges
+count_copied   = { fg = "#1e1e2e", bg = "#a6e3a1", bold = true }
+count_cut      = { fg = "#1e1e2e", bg = "#f38ba8", bold = true }
+count_selected = { fg = "#1e1e2e", bg = "#f9e2af", bold = true }
+
+# Borders
+border_symbol = "│"
+border_style  = { fg = "#585b70" }
+
+# Code preview syntax highlighting
+syntect_theme = "~/.config/yazi/flavors/catppuccin-mocha.yazi/tmtheme.xml"
+
+# ==============================================================================
+# Tabs
+# ==============================================================================
+[tabs]
+active    = { fg = "#11111b", bg = "#cba6f7", bold = true }
+inactive  = { fg = "#bac2de", bg = "#313244" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+# ==============================================================================
+# Mode Indicators
+# ==============================================================================
+[mode]
+normal_main = { fg = "#11111b", bg = "#89b4fa", bold = true }
+normal_alt  = { fg = "#89b4fa", bg = "#313244" }
+
+select_main = { fg = "#11111b", bg = "#a6e3a1", bold = true }
+select_alt  = { fg = "#a6e3a1", bg = "#313244" }
+
+unset_main  = { fg = "#11111b", bg = "#f2cdcd", bold = true }
+unset_alt   = { fg = "#f2cdcd", bg = "#313244" }
+
+# ==============================================================================
+# Hovered / Active Item Indicator
+# ==============================================================================
+[indicator]
+parent  = { bg = "#313244" }
+current = { fg = "#1e1e2e", bg = "#89b4fa", bold = true }
+preview = { underline = true }
+padding = { open = "", close = "" }
+
+# ==============================================================================
+# Status Bar
+# ==============================================================================
+[status]
+overall   = { fg = "#cdd6f4", bg = "#181825" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+# Permissions
+perm_sep   = { fg = "#6c7086" }
+perm_type  = { fg = "#89b4fa" }
+perm_read  = { fg = "#f9e2af" }
+perm_write = { fg = "#f38ba8" }
+perm_exec  = { fg = "#a6e3a1" }
+
+# Progress
+progress_label  = { fg = "#cdd6f4", bold = true }
+progress_normal = { fg = "#89b4fa", bg = "#313244" }
+progress_error  = { fg = "#f38ba8", bg = "#313244" }
+
+# ==============================================================================
+# Popups, Dialogs & Overlays
+# ==============================================================================
+[which]
+border          = { fg = "#cba6f7" }
+cols            = 3
+mask            = { bg = "#181825" }
+cand            = { fg = "#94e2d5", bold = true }
+rest            = { fg = "#7f849c" }
+desc            = { fg = "#f5c2e7" }
+separator       = "  "
+separator_style = { fg = "#585b70" }
+
+[confirm]
+border     = { fg = "#89b4fa" }
+title      = { fg = "#cba6f7", bold = true }
+body       = { fg = "#cdd6f4" }
+list       = { fg = "#bac2de" }
+btn_yes    = { fg = "#1e1e2e", bg = "#a6e3a1", bold = true }
+btn_no     = { fg = "#cdd6f4", bg = "#313244" }
+btn_labels = [ "  [Y]es  ", "  (N)o  " ]
+
+[spot]
+border   = { fg = "#89b4fa" }
+title    = { fg = "#cba6f7", bold = true }
+tbl_col  = { fg = "#94e2d5" }
+tbl_cell = { fg = "#1e1e2e", bg = "#f9e2af", bold = true }
+
+[notify]
+title_info  = { fg = "#a6e3a1" }
+title_warn  = { fg = "#f9e2af" }
+title_error = { fg = "#f38ba8" }
+icon_info   = ""
+icon_warn   = ""
+icon_error  = ""
+
+[pick]
+border   = { fg = "#89b4fa" }
+active   = { fg = "#f5c2e7", bold = true }
+inactive = { fg = "#cdd6f4" }
+
+[input]
+border   = { fg = "#89b4fa" }
+title    = { fg = "#cba6f7", bold = true }
+value    = { fg = "#cdd6f4" }
+selected = { bg = "#45475a" }
+
+[cmp]
+border       = { fg = "#89b4fa" }
+active       = { fg = "#1e1e2e", bg = "#cba6f7", bold = true }
+inactive     = { fg = "#cdd6f4" }
+icon_file    = ""
+icon_folder  = ""
+icon_command = ""
+
+[tasks]
+border  = { fg = "#89b4fa" }
+title   = { fg = "#cba6f7", bold = true }
+hovered = { fg = "#f5c2e7", bold = true, underline = true }
+
+[help]
+border  = { fg = "#89b4fa" }
+chord   = { fg = "#94e2d5", bold = true }
+action  = { fg = "#cdd6f4" }
+hovered = { fg = "#1e1e2e", bg = "#cba6f7", bold = true }
+
+# ==============================================================================
+# File-Type Colors
+# ==============================================================================
+[filetype]
+rules = [
+	# Images
+	{ mime = "**/image/*", fg = "#94e2d5" },
+
+	# Media (audio / video)
+	{ mime = "**/{audio,video}/*", fg = "#f9e2af" },
+
+	# Archives
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#f5c2e7" },
+
+	# Documents
+	{ mime = "**/application/{pdf,doc,rtf,vnd.*}", fg = "#a6e3a1" },
+
+	# Virtual file systems
+	{ mime = "vfs/{absent,stale}", fg = "#7f849c" },
+
+	# Special files
+	{ url = "*", is = "orphan", fg = "#1e1e2e", bg = "#f38ba8" },
+	{ url = "*", is = "exec",   fg = "#a6e3a1" },
+	{ url = "*", is = "dummy",  fg = "#1e1e2e", bg = "#f38ba8" },
+	{ url = "*/", is = "dummy", fg = "#1e1e2e", bg = "#f38ba8" },
+
+	# Fallbacks
+	{ url = "*/", fg = "#89b4fa" },
+	{ url = "*",  fg = "#cdd6f4" },
+]
+
+# ==============================================================================
+# Catppuccin Mocha Accent Overrides for Common Directory Icons
+# ==============================================================================
+[icon]
+prepend_dirs = [
+	{ name = ".config",   text = "", fg = "#cba6f7" },
+	{ name = ".git",      text = "", fg = "#f38ba8" },
+	{ name = ".github",   text = "", fg = "#b4befe" },
+	{ name = "Desktop",   text = "", fg = "#89b4fa" },
+	{ name = "Documents", text = "", fg = "#a6e3a1" },
+	{ name = "Downloads", text = "", fg = "#94e2d5" },
+	{ name = "Music",     text = "", fg = "#f5c2e7" },
+	{ name = "Pictures",  text = "", fg = "#f9e2af" },
+	{ name = "Videos",    text = "", fg = "#fab387" },
+]

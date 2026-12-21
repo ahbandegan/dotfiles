@@ -1,0 +1,13 @@
+# Editor & backup files
+*~
+*.un~
+*.swp
+*.swo
+*.bak
+.netrwhist
+
+# OS & cache files
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
