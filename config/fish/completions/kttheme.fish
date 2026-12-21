@@ -1,0 +1,20 @@
+# Completions for kttheme (Kitty terminal theme, opacity & font switcher)
+complete -c kttheme -f
+complete -c kttheme -n '__fish_use_subcommand' -s h -l help -d 'Show usage help'
+complete -c kttheme -n '__fish_use_subcommand' -s l -l list -d 'List curated Kitty themes'
+complete -c kttheme -n '__fish_use_subcommand' -s r -l random -d 'Apply a random Kitty theme'
+complete -c kttheme -n '__fish_use_subcommand' -s s -l sync -d 'Also sync Fastfetch theme'
+complete -c kttheme -n '__fish_use_subcommand' -a 'all' -d 'Browse all 360+ Kitty themes'
+complete -c kttheme -n '__fish_use_subcommand' -a 'sync' -d 'Sync Kitty theme with active Fastfetch theme'
+complete -c kttheme -n '__fish_use_subcommand' -a 'opacity' -d 'Change Kitty background opacity live'
+complete -c kttheme -n '__fish_use_subcommand' -a 'font' -d 'Change Kitty font size live'
+complete -c kttheme -n '__fish_use_subcommand' -a 'status' -d 'Show active Kitty & Fastfetch status'
+complete -c kttheme -n '__fish_use_subcommand' -a 'list' -d 'List curated Kitty themes'
+complete -c kttheme -n '__fish_use_subcommand' -a 'random' -d 'Apply a random Kitty theme'
+complete -c kttheme -n '__fish_use_subcommand' -a 'help' -d 'Show usage help'
+complete -c kttheme -n '__fish_use_subcommand' -a '(for f in ~/.config/kitty/custom-themes/*.conf; basename $f .conf; end)' -d 'Curated Kitty theme'
+
+complete -c kttheme -s s -l sync -d 'Also sync Fastfetch theme'
+complete -c kttheme -n '__fish_seen_subcommand_from list random' -a 'all' -d 'Include all 360+ themes'
+complete -c kttheme -n '__fish_seen_subcommand_from opacity' -a '0.75 0.80 0.85 0.90 0.93 0.96 1.00' -d 'Opacity preset'
+complete -c kttheme -n '__fish_seen_subcommand_from font' -a '10.0 11.0 11.5 12.0 12.5 13.0 14.0 15.0' -d 'Font size (pt)'

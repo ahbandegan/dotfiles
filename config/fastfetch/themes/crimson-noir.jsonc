@@ -2,12 +2,20 @@
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
     "type": "file",
-    "source": "~/.config/fastfetch/logo.txt",
+    "source": "~/.config/fastfetch/logo-gradient.txt",
     "color": {
-      "1": "#e63946"
+      "1": "#fb7185",
+      "2": "#f45f74",
+      "3": "#ef4f62",
+      "4": "#ea4353",
+      "5": "#e63946",
+      "6": "#d12f3d",
+      "7": "#b82534",
+      "8": "#9e1c2b",
+      "9": "#851523"
     },
     "padding": {
-      "top": 0,
+      "top": 1,
       "left": 2,
       "right": 3
     }
@@ -18,7 +26,7 @@
       "keys": "#e63946",
       "title": "#e63946",
       "output": "#e4e4e7",
-      "separator": "#71717a"
+      "separator": "#e63946"
     },
     "bar": {
       "char": {
@@ -49,88 +57,107 @@
     "break",
     {
       "type": "title",
-      "format": "{##52525b}╭── {##e63946}  {##e63946}{user-name}{##71717a}@{##f4f4f5}{host-name} {##52525b}───────────────────"
+      "format": "{##fb7185}╭── {##ef4f62}  {##e63946}{user-name}{##71717a}@{##f4f4f5}{host-name} {##f86a7f}─────────────────"
     },
     {
       "type": "os",
-      "key": "{##52525b}│  {##e63946} OS      "
+      "key": "{##f86a7f}│  {##e63946} OS      "
     },
     {
       "type": "kernel",
-      "key": "{##52525b}│  {##ff6b6b} Kernel  ",
+      "key": "{##f66479}│  {##ff6b6b} Kernel  ",
       "format": "{release}"
     },
     {
       "type": "uptime",
-      "key": "{##52525b}│  {##a1a1aa}󰅐 Uptime  "
+      "key": "{##f45e72}│  {##a1a1aa}󰅐 Uptime  "
     },
     {
       "type": "packages",
-      "key": "{##52525b}│  {##f59e0b}󰏖 Packages"
+      "key": "{##f2586c}│  {##f59e0b}󰏖 Packages"
     },
     {
       "type": "custom",
-      "format": "{##52525b}├──────────────────────────────────────────────"
+      "format": "{##f05265}├── {##fb7185}󰇄 Environment {##f05265}─────────────────────────────"
     },
     {
       "type": "shell",
-      "key": "{##52525b}│  {##ef4444} Shell   "
+      "key": "{##ee4d5f}│  {##ef4444} Shell   "
     },
     {
       "type": "terminal",
-      "key": "{##52525b}│  {##fb7185} Terminal"
+      "key": "{##ec485a}│  {##fb7185} Terminal"
     },
     {
       "type": "wm",
-      "key": "{##52525b}│  {##e63946} WM      "
+      "key": "{##ea4454}│  {##e63946} WM      "
     },
     {
       "type": "custom",
-      "key": "{##52525b}│  {##ef4444}󰉼 Theme   ",
-      "format": "{##e63946}Crimson Noir"
+      "key": "{##e9404f}│  {##ef4444}󰉼 Theme   ",
+      "format": "{##e63946}Crimson {##a1a1aa}Noir"
     },
     {
       "type": "custom",
-      "format": "{##52525b}├──────────────────────────────────────────────"
+      "format": "{##e73d4b}├── {##ef4f62} Hardware {##e73d4b}────────────────────────────────"
     },
     {
       "type": "cpu",
-      "key": "{##52525b}│  {##ff6b6b} CPU     ",
+      "key": "{##e63946}│  {##ff6b6b} CPU     ",
       "format": "{name} ({cores-logical})"
     },
     {
       "type": "gpu",
-      "key": "{##52525b}│  {##a1a1aa}󰢮 GPU     ",
+      "key": "{##de3543}│  {##a1a1aa}󰢮 GPU     ",
       "format": "{name}"
     },
     {
       "type": "memory",
-      "key": "{##52525b}│  {##f97316} Memory  ",
+      "key": "{##d7323f}│  {##f97316} Memory  ",
       "format": "{percentage-bar}  {used} / {total} ({percentage})"
     },
     {
       "type": "disk",
-      "key": "{##52525b}│  {##e63946}󰋊 Disk    ",
+      "key": "{##cf2e3c}│  {##e63946}󰋊 Disk    ",
       "folders": "/",
       "format": "{size-percentage-bar}  {size-used} / {size-total} ({size-percentage})"
     },
     {
       "type": "custom",
-      "format": "{##52525b}├──────────────────────────────────────────────"
+      "format": "{##c62a39}├── {##e63946}󰀂 Status {##c62a39}──────────────────────────────────"
+    },
+    {
+      "type": "battery",
+      "key": "{##bd2736}│  {##a1a1aa}󰁹 Battery "
+    },
+    {
+      "type": "localip",
+      "key": "{##b32332}│  {##ff6b6b}󰩟 LocalIP ",
+      "showPrefixLen": false,
+      "compact": true
+    },
+    {
+      "type": "datetime",
+      "key": "{##aa202f}│  {##f59e0b}󰃰 Date    ",
+      "format": "{year}-{month-pretty}-{day-pretty}  {hour-pretty}:{minute-pretty}"
     },
     {
       "type": "media",
-      "key": "{##52525b}│  {##e63946}󰝚 Music   ",
+      "key": "{##a01d2c}│  {##fb7185}󰎆 Media   ",
       "format": "{artist} - {title}"
     },
     {
+      "type": "custom",
+      "format": "{##971a29}├──────────────────────────────────────────────"
+    },
+    {
       "type": "colors",
-      "key": "{##52525b}│  {##fb7185} Colors  ",
+      "key": "{##8e1826}│  {##fb7185} Colors  ",
       "symbol": "circle"
     },
     {
       "type": "custom",
-      "format": "{##52525b}╰──────────────────────────────────────────────"
+      "format": "{##851523}╰──────────────────────────────────────────────"
     }
   ]
 }

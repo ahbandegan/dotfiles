@@ -1,0 +1,98 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/logo-gradient.txt",
+    "color": {
+      "1": "#ff79c6",
+      "2": "#ef7fd2",
+      "3": "#df85df",
+      "4": "#ce8cec",
+      "5": "#bd93f9",
+      "6": "#b1a8fa",
+      "7": "#a4bdfb",
+      "8": "#98d3fc",
+      "9": "#8be9fd"
+    },
+    "padding": {
+      "top": 0,
+      "left": 2,
+      "right": 3
+    }
+  },
+  "display": {
+    "separator": " 󰁔 ",
+    "color": {
+      "keys": "#bd93f9",
+      "title": "#ff79c6",
+      "output": "#f8f8f2",
+      "separator": "#bd93f9"
+    },
+    "bar": {
+      "char": {
+        "elapsed": "━",
+        "total": "─"
+      },
+      "border": {
+        "left": "",
+        "right": ""
+      },
+      "width": 8,
+      "color": {
+        "elapsed": "auto",
+        "total": "#44475a"
+      }
+    },
+    "percent": {
+      "type": 3,
+      "ndigits": 0,
+      "color": {
+        "green": "#50fa7b",
+        "yellow": "#f1fa8c",
+        "red": "#ff5555"
+      }
+    }
+  },
+  "modules": [
+    {
+      "type": "title",
+      "format": "{##ff79c6}╭── {##ff79c6}{user-name}{##6272a4}@{##bd93f9}{host-name} {##ef7fd2}───────────────"
+    },
+    {
+      "type": "os",
+      "key": "{##df85df}│ {##bd93f9} OS    "
+    },
+    {
+      "type": "kernel",
+      "key": "{##ce8cec}│ {##8be9fd} Kernel",
+      "format": "{release}"
+    },
+    {
+      "type": "uptime",
+      "key": "{##bd93f9}│ {##50fa7b}󰅐 Uptime"
+    },
+    {
+      "type": "wm",
+      "key": "{##b1a8fa}│ {##ff79c6} WM    "
+    },
+    {
+      "type": "cpu",
+      "key": "{##a4bdfb}│ {##8be9fd} CPU   ",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "{##98d3fc}│ {##ffb86c} Memory",
+      "format": "{percentage-bar} {used} / {total}"
+    },
+    {
+      "type": "colors",
+      "key": "{##8be9fd}│ {##ff79c6} Colors",
+      "symbol": "circle"
+    },
+    {
+      "type": "custom",
+      "format": "{##8be9fd}╰─────────────────────────────────────────"
+    }
+  ]
+}

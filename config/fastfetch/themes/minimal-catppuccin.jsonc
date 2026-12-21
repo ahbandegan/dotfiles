@@ -1,0 +1,95 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/logo-gradient.txt",
+    "color": {
+      "1": "#f5c2e7",
+      "2": "#e0b4ef",
+      "3": "#cba6f7",
+      "4": "#c0b2fb",
+      "5": "#b4befe",
+      "6": "#9fb9fc",
+      "7": "#89b4fa",
+      "8": "#7ec0f3",
+      "9": "#74c7ec"
+    },
+    "padding": {
+      "top": 0,
+      "left": 2,
+      "right": 3
+    }
+  },
+  "display": {
+    "separator": " › ",
+    "color": {
+      "keys": "#cba6f7",
+      "title": "#f5c2e7",
+      "output": "#cdd6f4",
+      "separator": "#6c7086"
+    },
+    "bar": {
+      "char": {
+        "elapsed": "━",
+        "total": "─"
+      },
+      "border": {
+        "left": "",
+        "right": ""
+      },
+      "width": 8,
+      "color": {
+        "elapsed": "auto",
+        "total": "#45475a"
+      }
+    },
+    "percent": {
+      "type": 3,
+      "ndigits": 0,
+      "color": {
+        "green": "#a6e3a1",
+        "yellow": "#f9e2af",
+        "red": "#f38ba8"
+      }
+    }
+  },
+  "modules": [
+    {
+      "type": "title",
+      "format": "{##f5c2e7}  {##cba6f7}{user-name}{##6c7086}@{##89b4fa}{host-name}"
+    },
+    {
+      "type": "os",
+      "key": "{##89b4fa}󰣇 os    "
+    },
+    {
+      "type": "kernel",
+      "key": "{##94e2d5} kernel",
+      "format": "{release}"
+    },
+    {
+      "type": "uptime",
+      "key": "{##a6e3a1}󰅐 uptime"
+    },
+    {
+      "type": "wm",
+      "key": "{##cba6f7} wm    "
+    },
+    {
+      "type": "memory",
+      "key": "{##fab387} mem   ",
+      "format": "{percentage-bar} {used} / {total}"
+    },
+    {
+      "type": "disk",
+      "key": "{##f38ba8}󰋊 disk  ",
+      "folders": "/",
+      "format": "{size-used} / {size-total} ({size-percentage})"
+    },
+    {
+      "type": "colors",
+      "key": "{##f5c2e7} colors",
+      "symbol": "circle"
+    }
+  ]
+}

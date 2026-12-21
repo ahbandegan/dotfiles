@@ -1,13 +1,14 @@
 # 🌙 Catppuccin Mocha Dotfiles
 
 <p align="center">
-  <strong>Clean, fast, and cohesive dark Linux appearance configs built around <a href="https://catppuccin.com">Catppuccin Mocha</a> — with native Persian / RTL font & terminal support.</strong>
+  <strong>Clean, fast, and modular Linux terminal & desktop appearance configs built around <a href="https://catppuccin.com">Catppuccin Mocha</a> — featuring a 30-logo Braille Fastfetch engine, live Kitty theme switcher, and native Persian / RTL support.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Theme-Catppuccin%20Mocha-cba6f7?style=for-the-badge&logo=catppuccin&logoColor=1e1e2e" alt="Catppuccin Mocha" />
   <img src="https://img.shields.io/badge/Shell-Fish-89b4fa?style=for-the-badge&logo=gnubash&logoColor=1e1e2e" alt="Fish Shell" />
   <img src="https://img.shields.io/badge/Terminal-Kitty-f5c2e7?style=for-the-badge&logo=linux&logoColor=1e1e2e" alt="Kitty Terminal" />
+  <img src="https://img.shields.io/badge/Fastfetch-26%20Themes%20%7C%2012%20Layouts%20%7C%2030%20Logos-94e2d5?style=for-the-badge" alt="Fastfetch Modular Engine" />
   <img src="https://img.shields.io/badge/License-MIT-a6e3a1?style=for-the-badge" alt="MIT License" />
 </p>
 
@@ -17,9 +18,9 @@
 
 | Component | Path | Highlights |
 | :--- | :--- | :--- |
-| **Kitty** | [`config/kitty`](config/kitty) | Catppuccin Mocha palette, 10 extra custom themes (`custom-themes/`), slanted powerline tabs, cursor trail, `JetBrainsMono Nerd Font` + `Vazirmatn` Persian fallback, interactive scrollback search (`search.py`) |
-| **Fish Shell** | [`config/fish`](config/fish) | Minimal Catppuccin Mocha prompt with Git status & command duration, Yazi `y` CWD wrapper, `fftheme` interactive Fastfetch switcher, `persian.fish` RTL helpers (`fa` / `fap`), `kew` music abbreviations |
-| **Fastfetch** | [`config/fastfetch`](config/fastfetch) | Custom Braille ASCII logo + 6 switchable themes (`catppuccin-mocha`, `dracula`, `tokyo-night`, `nord`, `gruvbox`, `crimson-noir`) |
+| **Fastfetch** | [`config/fastfetch`](config/fastfetch) | Modular rice engine (`layout-engine.py`): **18 full 9-stop gradient palettes**, **8 minimal themes**, **12 distinct spec display layouts**, and **30 handcrafted high-res Braille art logos** |
+| **Kitty** | [`config/kitty`](config/kitty) | **15 unified curated themes** (`custom-themes/`) with matched slanted Powerline tab bars & borders, live 24-bit RGB `fzf` preview (`theme-preview.py`), cursor trail, `JetBrainsMono Nerd Font` + `Vazirmatn` Persian fallback, scrollback search (`search.py`) |
+| **Fish Shell** | [`config/fish`](config/fish) | Minimal Catppuccin Mocha prompt with Git status & command duration, interactive **`fftheme`** & **`kttheme` (`ktthme`)** switchers with cross-sync, Yazi `y` CWD wrapper, `persian.fish` RTL helpers (`fa` / `fap`), `kew` music abbreviations |
 | **Yazi** | [`config/yazi`](config/yazi) | Native Catppuccin Mocha schema (Yazi 26.x), clean 3-pane layout, crisp image previews, custom keymap & audio opener |
 | **rmpc** | [`config/rmpc`](config/rmpc) | MPD TUI client styled with Catppuccin Mocha (`themes/catppuccin-mocha.ron`) |
 | **Zed** | [`config/zed`](config/zed) | Dark mode (`Tailwind Syntax`), `Material Icon Theme`, JetBrains base keymap |
@@ -28,9 +29,42 @@
 
 ---
 
-## 🎨 Palette
+## 🔥 Modular Fastfetch & Kitty Rice Engine
 
-Built around **Catppuccin Mocha** for visual consistency across terminal, shell, file manager, and music player:
+Everything in Fastfetch and Kitty is completely decoupled yet seamlessly synchronized: swap **color palettes**, **spec layouts**, **Braille art logos**, or **Kitty terminal styles** independently — or sync both together with a single keypress.
+
+### 🎨 18 Full Color Palettes + 8 Minimal Themes
+* **Full (9-stop gradient logo + synchronized gradient frame):** `catppuccin-mocha`, `dracula`, `tokyo-night`, `nord`, `gruvbox`, `crimson-noir`, `rose-pine`, `everforest`, `kanagawa`, `cyber-neon`, `ice-blue`, `oled-mono`, `synthwave`, `solarized-dark`, `ayu-mirage`, `onedark`, `matrix`, `sunset-ember`
+* **Minimal:** `minimal-catppuccin`, `minimal-dracula`, `minimal-tokyo`, `minimal-nord`, `minimal-mono`, `minimal-rose-pine`, `minimal-cyber`, `minimal-gruvbox`
+
+### 📐 12 Spec Display Layouts (`fftheme layout`)
+Switch how specs are framed across all 18 palettes via [`layout-engine.py`](config/fastfetch/layout-engine.py):
+
+| Layout | Style |
+| :--- | :--- |
+| `sections` | Full boxed card with titled dividers (`Environment` / `Hardware` / `Status`) |
+| `clean-box` | Full boxed card with clean unlabeled dividers |
+| `dash-card` | Heavy bold frame (`┏━┃┗`), dashed inner dividers (`┠┄┄`), `▰▱` bars & `■` swatches |
+| `cyber-grid` | Futuristic double-line frame (`╔═║╚`), `[████░░░░]` bars & `◆` diamond swatches |
+| `retro-term` | Classic sharp-cornered TUI (`┌─│└`) with `[####----]` ASCII bars |
+| `tree` | Unix `tree` branch hierarchy (`├──` / `│   ├──` / `└──`) |
+| `accent-bar` | Thick gradient left bar (`▎`) with airy group spacing |
+| `pills` | Rounded Nerd Font colored pill badges (` icon `) |
+| `hud` | Sci-fi telemetry HUD (`◢◤`, `◈ CORE / TELEMETRY / LINK`, `▰▱` energy bars) |
+| `zen-icons` | Ultra-clean icon-only keys with a dotted gradient vertical rail (`┆`) |
+| `compact` | Tight 11-line floating mini-box with core hardware & OS specs |
+| `minimal` | 8-line frameless minimalist layout (`›`) |
+
+### 🖼️ 30 High-Res Gradient Braille Art Logos (`fftheme logo`)
+All 30 logos in [`config/fastfetch/logos/`](config/fastfetch/logos) use `$1`–`$9` gradient markers so every logo automatically adapts to the active theme's 9-stop vertical gradient:
+
+> `samurai` · `oni` · `kitsune` · `ronin` · `torii` · `katana` · `fuji` · `shuriken` · `dragon` · `phoenix` · `wolf` · `owl` · `raven` · `reaper` · `skull` · `knight` · `crown` · `sword` · `anubis` · `cyber` · `kernel` · `arch` · `astronaut` · `eclipse` · `saturn` · `crystal` · `hourglass` · `compass` · `eye` · `yinyang`
+
+---
+
+## 🎨 Base Palette
+
+Built around **Catppuccin Mocha** as the default baseline across terminal, shell, file manager, and music player:
 
 | Role | Hex | Preview |
 | :--- | :---: | :---: |
@@ -51,7 +85,7 @@ Built around **Catppuccin Mocha** for visual consistency across terminal, shell,
 ### Core Tools
 * [Kitty](https://sw.kovidgoyal.net/kitty/)
 * [Fish](https://fishshell.com/)
-* [Fastfetch](https://github.com/fastfetch-cli/fastfetch) + [fzf](https://github.com/junegunn/fzf) *(for `fftheme` live preview)*
+* [Fastfetch](https://github.com/fastfetch-cli/fastfetch) + [fzf](https://github.com/junegunn/fzf) + **Python 3** *(for `fftheme` / `kttheme` live previews & `layout-engine.py`)*
 * [Yazi](https://yazi-rs.github.io/)
 * [rmpc](https://mierak.github.io/rmpc/) *(optional, MPD client)*
 * [Zed](https://zed.dev/) *(optional)*
@@ -97,10 +131,35 @@ fc-cache -fv
 
 ---
 
-## ⌨️ Useful Shortcuts & Helpers
+## ⌨️ Commands, Switchers & Shortcuts
 
-### Kitty
-| Shortcut | Action |
+### Fastfetch Switcher (`fftheme`)
+| Command | Action |
+| :--- | :--- |
+| `fftheme` | Interactive `fzf` picker for all themes (`Enter` apply · `Ctrl-K` apply & sync Kitty) |
+| `fftheme full` / `minimal` | Interactive picker filtered to **Full** (18) or **Minimal** (8) themes |
+| `fftheme layout` | Interactive picker for all **12 spec display layouts** with live preview |
+| `fftheme logo` | Interactive picker for all **30 Braille art logos** with live preview |
+| `fftheme pair` | Pick a theme and sync **both Fastfetch and Kitty** together |
+| `fftheme <name> [--sync]` | Apply a theme directly (add `--sync` / `-s` to also switch Kitty) |
+| `fftheme sync` | Sync Kitty terminal colors to match the active Fastfetch theme |
+| `fftheme random [full\|minimal]` | Apply a random theme (or `fftheme logo random` / `fftheme layout random`) |
+| `fftheme status` | Show active Fastfetch theme, layout, Braille logo, Kitty theme, opacity & font size |
+| `fftheme --help` | Show full usage help & examples |
+
+### Kitty Switcher (`kttheme` / `ktthme`)
+| Command | Action |
+| :--- | :--- |
+| `kttheme` / `ktthme` | Interactive picker for curated Kitty themes with live 24-bit RGB preview (`Ctrl-F` syncs Fastfetch) |
+| `kttheme all` | Browse all themes in `custom-themes/` + `~/.config/kitty/themes/` with live RGB preview |
+| `kttheme <name> [--sync]` | Apply a theme & live-reload all open Kitty windows via `SIGUSR1` |
+| `kttheme sync` | Auto-match Kitty to the currently active Fastfetch theme |
+| `kttheme opacity [0.50-1.00]` | Change `background_opacity` live (interactive presets or direct value) |
+| `kttheme font [size]` | Change `font_size` live (interactive presets or direct value) |
+| `kttheme status` / `--help` | Show active status dashboard or full help |
+
+### Kitty Shortcuts & Fish Helpers
+| Shortcut / Command | Action |
 | :--- | :--- |
 | `Ctrl + F` | Interactive scrollback search (`search.py`) |
 | `Ctrl + Shift + H` / `N` | Horizontal / vertical split in current directory |
@@ -108,16 +167,8 @@ fc-cache -fv
 | `Ctrl + Shift + M` | Open `kew` music player tab |
 | `Ctrl + Shift + P` | Open RTL Persian Fish tab (`bicon.bin fish`) |
 | `Ctrl + Shift + F5` | Reload `kitty.conf` |
-
-### Fish
-| Command | Action |
-| :--- | :--- |
-| `fftheme` | Interactive Fastfetch theme switcher with live `fzf` preview |
-| `fftheme <name>` | Switch directly (`catppuccin-mocha`, `dracula`, `tokyo-night`, `nord`, `gruvbox`, `crimson-noir`) |
-| `fftheme random` | Apply a random Fastfetch theme |
 | `y` | Launch Yazi and `cd` into the last visited directory on exit |
-| `fa [cmd\|text]` | Run a command or render Persian text with RTL support |
-| `fap` | Pipe Persian text through `fribidi` |
+| `fa [cmd\|text]` / `fap` | Run a command or render/pipe Persian text with RTL support |
 
 ---
 
@@ -127,12 +178,12 @@ fc-cache -fv
 .
 ├── config/
 │   ├── environment.d/   # Qt -> GTK3 dark theme integration
-│   ├── fastfetch/       # Logo + 6 switchable themes
-│   ├── fish/            # Prompt, functions, completions & conf.d
+│   ├── fastfetch/       # layout-engine.py, 26 themes (18 full + 8 minimal) & 30 Braille logos
+│   ├── fish/            # Prompt, fftheme, kttheme/ktthme, completions & conf.d
 │   ├── fontconfig/      # Noto + Vazirmatn + Emoji fallback
 │   ├── gtk-3.0/         # Adwaita-dark + Papirus-Dark
 │   ├── gtk-4.0/         # Adwaita-dark + Papirus-Dark
-│   ├── kitty/           # Config, Catppuccin Mocha theme, 10 custom themes & kittens
+│   ├── kitty/           # Config, 15 unified custom themes, RGB previewer & kittens
 │   ├── rmpc/            # MPD TUI config & Catppuccin Mocha theme
 │   ├── yazi/            # Layout, native Catppuccin Mocha theme & keymap
 │   └── zed/             # Editor appearance settings

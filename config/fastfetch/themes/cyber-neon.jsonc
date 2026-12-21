@@ -1,0 +1,163 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/logo-gradient.txt",
+    "color": {
+      "1": "#00ffcc",
+      "2": "#00e5e0",
+      "3": "#00ccff",
+      "4": "#33aaff",
+      "5": "#7777ff",
+      "6": "#bb44ff",
+      "7": "#ff00ff",
+      "8": "#ff00aa",
+      "9": "#ff0055"
+    },
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 3
+    }
+  },
+  "display": {
+    "separator": " 󰁔 ",
+    "color": {
+      "keys": "#00ffcc",
+      "title": "#00ffcc",
+      "output": "#e6fff9",
+      "separator": "#ff00ff"
+    },
+    "bar": {
+      "char": {
+        "elapsed": "━",
+        "total": "─"
+      },
+      "border": {
+        "left": "",
+        "right": ""
+      },
+      "width": 10,
+      "color": {
+        "elapsed": "auto",
+        "total": "#1f2937"
+      }
+    },
+    "percent": {
+      "type": 3,
+      "ndigits": 0,
+      "color": {
+        "green": "#00ff88",
+        "yellow": "#ffee00",
+        "red": "#ff0055"
+      }
+    }
+  },
+  "modules": [
+    "break",
+    {
+      "type": "title",
+      "format": "{##00ffcc}╭── {##00ccff}  {##00ffcc}{user-name}{##ff00ff}@{##00ccff}{host-name} {##00f6d3}─────────────────"
+    },
+    {
+      "type": "os",
+      "key": "{##00f6d3}│  {##00ffcc} OS      "
+    },
+    {
+      "type": "kernel",
+      "key": "{##00ecdb}│  {##00ccff} Kernel  ",
+      "format": "{release}"
+    },
+    {
+      "type": "uptime",
+      "key": "{##00e3e3}│  {##00ff88}󰅐 Uptime  "
+    },
+    {
+      "type": "packages",
+      "key": "{##00daee}│  {##ffee00}󰏖 Packages"
+    },
+    {
+      "type": "custom",
+      "format": "{##00d1f9}├── {##00ffcc}󰇄 Environment {##00d1f9}─────────────────────────────"
+    },
+    {
+      "type": "shell",
+      "key": "{##09c6ff}│  {##ff00ff} Shell   "
+    },
+    {
+      "type": "terminal",
+      "key": "{##1cb9ff}│  {##00ffd5} Terminal"
+    },
+    {
+      "type": "wm",
+      "key": "{##2eadff}│  {##00ffcc} WM      "
+    },
+    {
+      "type": "custom",
+      "key": "{##469cff}│  {##ff00ff}󰉼 Theme   ",
+      "format": "{##00ffcc}Cyber {##ff00ff}Neon"
+    },
+    {
+      "type": "custom",
+      "format": "{##5e8aff}├── {##00ccff} Hardware {##5e8aff}────────────────────────────────"
+    },
+    {
+      "type": "cpu",
+      "key": "{##7777ff}│  {##00ccff} CPU     ",
+      "format": "{name} ({cores-logical})"
+    },
+    {
+      "type": "gpu",
+      "key": "{##9064ff}│  {##00ff88}󰢮 GPU     ",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "{##a852ff}│  {##ffee00} Memory  ",
+      "format": "{percentage-bar}  {used} / {total} ({percentage})"
+    },
+    {
+      "type": "disk",
+      "key": "{##c13eff}│  {##ff0055}󰋊 Disk    ",
+      "folders": "/",
+      "format": "{size-percentage-bar}  {size-used} / {size-total} ({size-percentage})"
+    },
+    {
+      "type": "custom",
+      "format": "{##da25ff}├── {##7777ff}󰀂 Status {##da25ff}──────────────────────────────────"
+    },
+    {
+      "type": "battery",
+      "key": "{##f30cff}│  {##00ff88}󰁹 Battery "
+    },
+    {
+      "type": "localip",
+      "key": "{##ff00f0}│  {##00ccff}󰩟 LocalIP ",
+      "showPrefixLen": false,
+      "compact": true
+    },
+    {
+      "type": "datetime",
+      "key": "{##ff00d1}│  {##ffee00}󰃰 Date    ",
+      "format": "{year}-{month-pretty}-{day-pretty}  {hour-pretty}:{minute-pretty}"
+    },
+    {
+      "type": "media",
+      "key": "{##ff00b2}│  {##00ffd5}󰎆 Media   ",
+      "format": "{artist} - {title}"
+    },
+    {
+      "type": "custom",
+      "format": "{##ff0093}├──────────────────────────────────────────────"
+    },
+    {
+      "type": "colors",
+      "key": "{##ff0074}│  {##00ffd5} Colors  ",
+      "symbol": "circle"
+    },
+    {
+      "type": "custom",
+      "format": "{##ff0055}╰──────────────────────────────────────────────"
+    }
+  ]
+}
