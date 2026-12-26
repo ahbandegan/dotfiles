@@ -1,0 +1,441 @@
+" ==============================================================================
+" Vim 9.2 Full IDE Configuration — C / C++ / Qt6 / QML
+" Unified Theme: Catppuccin Mocha (matches Kitty, Fish, Yazi)
+" ==============================================================================
+
+set nocompatible
+filetype plugin indent on
+syntax on
+
+" Leader key = Space
+let mapleader = " "
+let maplocalleader = " "
+
+" ==============================================================================
+" 1. Plugins (vim-plug)
+" ==============================================================================
+if empty(glob('~/.vim/autoload/plug.vim'))
+  silent !curl -fLo ~/.vim/autoload/plug.vim --create-dirs
+    \ https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+endif
+
+call plug#begin('~/.vim/plugged')
+
+  " --- Theme & UI ---
+  Plug 'catppuccin/vim', { 'as': 'catppuccin' }
+  Plug 'vim-airline/vim-airline'
+  Plug 'vim-airline/vim-airline-themes'
+  Plug 'mhinz/vim-startify'
+  Plug 'Yggdroot/indentLine'
+
+  " --- Native Vim9 LSP (clangd for C/C++/Qt6 + qmlls6 for QML) + Snippets ---
+  Plug 'yegappan/lsp'
+  Plug 'hrsh7th/vim-vsnip'
+  Plug 'hrsh7th/vim-vsnip-integ'
+  Plug 'rafamadriz/friendly-snippets'
+
+  " --- Modern C / C++ / Qt / QML Syntax ---
+  Plug 'bfrg/vim-c-cpp-modern'
+  Plug 'peterhoeg/vim-qml'
+
+  " --- File Explorer, Outline & Fuzzy Search ---
+  Plug 'preservim/nerdtree'
+  Plug 'Xuyuanp/nerdtree-git-plugin'
+  Plug 'ryanoasis/vim-devicons'
+  Plug 'majutsushi/tagbar'
+  Plug 'junegunn/fzf'
+  Plug 'junegunn/fzf.vim'
+
+  " --- Git Integration ---
+  Plug 'airblade/vim-gitgutter'
+  Plug 'tpope/vim-fugitive'
+
+  " --- Editing Ergonomics ---
+  Plug 'jiangmiao/auto-pairs'
+  Plug 'tpope/vim-commentary'
+  Plug 'tpope/vim-surround'
+
+call plug#end()
+
+" ==============================================================================
+" 2. Core Editor Settings
+" ==============================================================================
+set encoding=utf-8
+set fileencoding=utf-8
+set number
+set relativenumber
+set cursorline
+set signcolumn=yes
+set colorcolumn=100
+set showcmd
+set showmode
+set noshowmode
+set laststatus=2
+set cmdheight=1
+set scrolloff=8
+set sidescrolloff=8
+set mouse=a
+set hidden
+set autoread
+set updatetime=250
+set timeoutlen=400
+set splitright
+set splitbelow
+set wildmenu
+set wildmode=longest:full,full
+set completeopt=menu,menuone,noselect,popup
+set pumheight=12
+set shortmess+=c
+
+" Indentation (4 spaces — standard C / C++ / Qt style)
+set expandtab
+set shiftwidth=4
+set tabstop=4
+set softtabstop=4
+set smartindent
+set autoindent
+set cindent
+
+" Search
+set incsearch
+set hlsearch
+set ignorecase
+set smartcase
+
+" Persistent undo & clean swap/backup directories
+silent! call mkdir(expand('~/.vim/undo'), 'p')
+silent! call mkdir(expand('~/.vim/swap'), 'p')
+set undofile
+set undodir=~/.vim/undo//
+set directory=~/.vim/swap//
+set nobackup
+set nowritebackup
+
+" Cursor shapes in Kitty (beam in Insert, block in Normal, underline in Replace)
+let &t_SI = "\e[6 q"
+let &t_SR = "\e[4 q"
+let &t_EI = "\e[2 q"
+
+" ==============================================================================
+" 3. Theme & Visual Polish (Catppuccin Mocha + Kitty Transparency)
+" ==============================================================================
+set termguicolors
+set background=dark
+
+if !empty(glob('~/.vim/plugged/catppuccin/colors/catppuccin_mocha.vim'))
+  colorscheme catppuccin_mocha
+  " Subtle transparent background to blend cleanly with Kitty opacity
+  augroup CatppuccinOverrides
+    autocmd!
+    autocmd ColorScheme catppuccin_mocha highlight Normal guibg=NONE ctermbg=NONE
+    autocmd ColorScheme catppuccin_mocha highlight NonText guibg=NONE ctermbg=NONE
+    autocmd ColorScheme catppuccin_mocha highlight SignColumn guibg=NONE ctermbg=NONE
+    autocmd ColorScheme catppuccin_mocha highlight LineNr guibg=NONE ctermbg=NONE
+    autocmd ColorScheme catppuccin_mocha highlight EndOfBuffer guibg=NONE ctermbg=NONE
+  augroup END
+  highlight Normal guibg=NONE ctermbg=NONE
+  highlight NonText guibg=NONE ctermbg=NONE
+  highlight SignColumn guibg=NONE ctermbg=NONE
+  highlight LineNr guibg=NONE ctermbg=NONE
+  highlight EndOfBuffer guibg=NONE ctermbg=NONE
+endif
+
+" Airline (Powerline symbols matching JetBrainsMono Nerd Font)
+let g:airline_powerline_fonts = 1
+let g:airline#extensions#tabline#enabled = 1
+let g:airline#extensions#tabline#formatter = 'unique_tail'
+let g:airline#extensions#branch#enabled = 1
+let g:airline#extensions#hunks#enabled = 1
+let g:airline_theme = 'catppuccin_mocha'
+
+" IndentLine (subtle Mocha surface guide)
+let g:indentLine_char = '│'
+let g:indentLine_color_gui = '#45475a'
+let g:indentLine_fileTypeExclude = ['startify', 'nerdtree', 'help', 'terminal']
+
+" Startify Welcome Dashboard
+let g:startify_change_to_dir = 0
+let g:startify_session_persistence = 1
+let g:startify_lists = [
+  \ { 'type': 'files',     'header': ['   Recent Files'] },
+  \ { 'type': 'dir',       'header': ['   Current Directory: ' . getcwd()] },
+  \ { 'type': 'bookmarks', 'header': ['   Bookmarks'] },
+  \ { 'type': 'sessions',  'header': ['   Sessions'] },
+  \ ]
+let g:startify_custom_header = [
+  \ '   ╭──────────────────────────────────────────╮',
+  \ '   │   Vim 9.2  •  C / C++ / Qt6 / QML IDE    │',
+  \ '   ╰──────────────────────────────────────────╯',
+  \ ]
+
+" Modern C/C++/Qt syntax tweaks
+let g:cpp_class_scope_highlight = 1
+let g:cpp_member_variable_highlight = 1
+let g:cpp_class_decl_highlight = 1
+let g:cpp_posix_standard = 1
+let g:cpp_attributes_highlight = 1
+let g:cpp_member_highlight = 1
+let g:cpp_simple_highlight = 1
+
+" Qt6 & Makefile syntax/indentation rules
+augroup QtSyntax
+  autocmd!
+  autocmd FileType cpp syntax keyword qtKeywords signals slots Q_SIGNALS Q_SLOTS Q_OBJECT Q_GADGET Q_PROPERTY Q_INVOKABLE Q_ENUM Q_FLAG Q_DECLARE_METATYPE emit Q_EMIT foreach forever
+  autocmd FileType cpp highlight default link qtKeywords Keyword
+  autocmd FileType qml setlocal tabstop=4 shiftwidth=4 expandtab commentstring=//\ %s
+  autocmd FileType c,cpp setlocal commentstring=//\ %s
+  " Makefiles strictly require real TAB characters (never spaces)
+  autocmd FileType make setlocal noexpandtab tabstop=4 shiftwidth=4 softtabstop=0
+augroup END
+
+" NERDTree & Devicons
+let g:NERDTreeShowHidden = 1
+let g:NERDTreeMinimalUI = 1
+let g:NERDTreeWinSize = 30
+let g:NERDTreeIgnore = ['\.o$', '\.obj$', '\.pyc$', '^build$', '^CMakeFiles$']
+let g:webdevicons_enable_nerdtree = 1
+" Auto-close Vim if NERDTree is the only remaining window
+autocmd BufEnter * if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
+
+" FZF with ripgrep
+let g:fzf_layout = { 'window': { 'width': 0.85, 'height': 0.75, 'border': 'rounded' } }
+let $FZF_DEFAULT_COMMAND = 'rg --files --hidden --glob "!.git/*"'
+
+" GitGutter signs
+let g:gitgutter_sign_added = '▎'
+let g:gitgutter_sign_modified = '▎'
+let g:gitgutter_sign_removed = '▁'
+
+" ==============================================================================
+" 4. Native Vim9 LSP Configuration (clangd + qmlls6)
+" ==============================================================================
+if !empty(glob('~/.vim/plugged/lsp/plugin/lsp.vim'))
+  let g:lsp_options = {
+    \ 'autoComplete': v:true,
+    \ 'autoHighlight': v:true,
+    \ 'autoHighlightDiags': v:true,
+    \ 'autoPopulateDiags': v:false,
+    \ 'completionMatcher': 'fuzzy',
+    \ 'completionTextEdit': v:true,
+    \ 'diagSignErrorText': '',
+    \ 'diagSignWarningText': '',
+    \ 'diagSignInfoText': '',
+    \ 'diagSignHintText': '󰌵',
+    \ 'diagVirtualTextAlign': 'after',
+    \ 'highlightDiagInline': v:true,
+    \ 'hoverInPreview': v:false,
+    \ 'outlineOnRight': v:true,
+    \ 'popupBorder': v:true,
+    \ 'popupBorderHighlight': 'Pmenu',
+    \ 'semanticHighlight': v:true,
+    \ 'showDiagInPopup': v:true,
+    \ 'showDiagOnStatusLine': v:true,
+    \ 'showDiagWithSign': v:true,
+    \ 'showDiagWithVirtualText': v:true,
+    \ 'showInlayHints': v:false,
+    \ 'showSignature': v:true,
+    \ 'showSignatureDocs': v:true,
+    \ 'snippetSupport': v:true,
+    \ 'vsnipSupport': v:true,
+    \ 'usePopupInCodeAction': v:true,
+    \ }
+
+  let g:lsp_servers = []
+
+  if executable('clangd')
+    call add(g:lsp_servers, {
+      \ 'name': 'clangd',
+      \ 'filetype': ['c', 'cpp', 'objc', 'objcpp', 'cuda'],
+      \ 'path': exepath('clangd'),
+      \ 'args': [
+      \   '--background-index',
+      \   '--clang-tidy',
+      \   '--header-insertion=iwyu',
+      \   '--completion-style=detailed',
+      \   '--function-arg-placeholders=true',
+      \   '--fallback-style=LLVM',
+      \   '--query-driver=/usr/bin/g++,/usr/bin/gcc,/usr/bin/clang++,/usr/bin/clang',
+      \ ],
+      \ 'rootSearch': ['compile_commands.json', 'CMakeLists.txt', '.clangd', '.git'],
+      \ })
+  endif
+
+  if executable('qmlls6')
+    call add(g:lsp_servers, {
+      \ 'name': 'qmlls6',
+      \ 'filetype': ['qml'],
+      \ 'path': exepath('qmlls6'),
+      \ 'args': ['-E'],
+      \ 'rootSearch': ['CMakeLists.txt', 'qmldir', '.git'],
+      \ })
+  endif
+
+  " LSP Keymaps (active when LSP attaches)
+  augroup LspKeymaps
+    autocmd!
+    autocmd User LspAttached call s:SetupLspMaps()
+  augroup END
+
+  function! s:SetupLspMaps() abort
+    nnoremap <buffer> gd         <cmd>LspGotoDefinition<CR>
+    nnoremap <buffer> gD         <cmd>LspGotoDeclaration<CR>
+    nnoremap <buffer> gi         <cmd>LspGotoImpl<CR>
+    nnoremap <buffer> gr         <cmd>LspShowReferences<CR>
+    nnoremap <buffer> K          <cmd>LspHover<CR>
+    nnoremap <buffer> <leader>r  <cmd>LspRename<CR>
+    nnoremap <buffer> <leader>a  <cmd>LspCodeAction<CR>
+    nnoremap <buffer> <leader>m  <cmd>LspFormat<CR>
+    nnoremap <buffer> <leader>o  <cmd>LspDocumentSymbol<CR>
+    nnoremap <buffer> <leader>d  <cmd>LspDiagCurrent<CR>
+    nnoremap <buffer> <leader>D  <cmd>LspDiagShow<CR>
+    nnoremap <buffer> [d         <cmd>LspDiagPrev<CR>
+    nnoremap <buffer> ]d         <cmd>LspDiagNext<CR>
+    nnoremap <buffer> <leader>i  <cmd>LspInlayHints toggle<CR>
+    " Switch between .h/.hpp and .cpp/.c via clangd
+    nnoremap <buffer> <F8>       <cmd>LspSwitchSourceHeader<CR>
+    nnoremap <buffer> <leader>h  <cmd>LspSwitchSourceHeader<CR>
+  endfunction
+endif
+
+" ==============================================================================
+" 5. Smart C / C++ / Qt6 Build, Run & GDB Debug Helpers
+" ==============================================================================
+function! s:BuildProject(run_after) abort
+  write
+  let l:cmd = ''
+
+  if filereadable('CMakeLists.txt')
+    let l:cmd = 'cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && ln -sf build/compile_commands.json compile_commands.json && cmake --build build -j$(nproc)'
+    if a:run_after
+      let l:cmd .= ' && exe=$(find build -maxdepth 2 -type f -executable ! -name "*.so*" ! -name "*CMake*" | head -n 1) && [ -n "$exe" ] && echo "=== Running $exe ===" && "$exe"'
+    endif
+  elseif !empty(glob('*.pro'))
+    let l:cmd = 'mkdir -p build && cd build && qmake6 .. && make -j$(nproc)'
+  elseif filereadable('Makefile') || filereadable('makefile')
+    let l:cmd = 'make -j$(nproc)'
+    if a:run_after
+      let l:cmd .= ' && if grep -qE "^run:" Makefile makefile 2>/dev/null; then make run; fi'
+    endif
+  elseif &filetype ==# 'cpp'
+    let l:src = shellescape(expand('%:p'))
+    let l:out = shellescape(expand('%:p:r'))
+    let l:is_qt = search('#include\s*<Q', 'nw') > 0
+    if l:is_qt
+      let l:cmd = 'g++ -std=c++20 -Wall -Wextra -g -fPIC ' . l:src . ' $(pkg-config --cflags --libs Qt6Widgets Qt6Gui Qt6Core) -o ' . l:out
+    else
+      let l:cmd = 'g++ -std=c++20 -Wall -Wextra -g ' . l:src . ' -o ' . l:out
+    endif
+    if a:run_after
+      let l:cmd .= ' && echo "=== Running ===" && ' . l:out
+    endif
+  elseif &filetype ==# 'c'
+    let l:src = shellescape(expand('%:p'))
+    let l:out = shellescape(expand('%:p:r'))
+    let l:cmd = 'gcc -std=c17 -Wall -Wextra -g ' . l:src . ' -lm -o ' . l:out
+    if a:run_after
+      let l:cmd .= ' && echo "=== Running ===" && ' . l:out
+    endif
+  else
+    echohl WarningMsg | echo 'No C/C++/CMake/Qt project detected.' | echohl None
+    return
+  endif
+
+  execute 'botright terminal ++rows=14 bash -c ' . shellescape(l:cmd . '; echo ""; read -n 1 -s -r -p "Press any key to close..."')
+endfunction
+
+function! s:StartGdbDebug() abort
+  packadd termdebug
+  let g:termdebug_wide = 163
+  if filereadable('CMakeLists.txt')
+    let l:exe = trim(system('find build -maxdepth 2 -type f -executable ! -name "*.so*" ! -name "*CMake*" | head -n 1'))
+    if !empty(l:exe)
+      execute 'Termdebug ' . fnameescape(l:exe)
+      return
+    endif
+  endif
+  let l:bin = expand('%:p:r')
+  if executable(l:bin)
+    execute 'Termdebug ' . fnameescape(l:bin)
+  else
+    echo 'Executable not found — build first with <F6>.'
+  endif
+endfunction
+
+" ==============================================================================
+" 6. Intuitive & Mnemonic Keybindings (VS Code + Clean Vim Style)
+" ==============================================================================
+" --- File Operations (Ctrl + First Letter) ---
+nnoremap <C-n> :enew<CR>
+inoremap <C-n> <Esc>:enew<CR>
+nnoremap <C-o> :Files<CR>
+inoremap <C-o> <Esc>:Files<CR>
+nnoremap <A-o> :e <C-r>=expand('%:h') . '/'<CR>
+nnoremap <C-s> :w<CR>
+inoremap <C-s> <Esc>:w<CR>a
+nnoremap <C-q> :q<CR>
+nnoremap <leader>n :enew<CR>
+nnoremap <leader>s :w<CR>
+nnoremap <leader>q :q<CR>
+nnoremap <leader>x :bdelete<CR>
+nnoremap <Esc> :nohlsearch<CR>
+
+" --- Sidebar, Outline & Quick Search ---
+nnoremap <C-b>     :NERDTreeToggle<CR>
+inoremap <C-b>     <Esc>:NERDTreeToggle<CR>
+nnoremap <leader>e :NERDTreeToggle<CR>
+nnoremap <leader>O :TagbarToggle<CR>
+nnoremap <C-p>     :Files<CR>
+nnoremap <leader>p :Files<CR>
+nnoremap <leader>f :Rg<CR>
+nnoremap <leader>b :Buffers<CR>
+nnoremap <leader>l :BLines<CR>
+
+" --- Editing (Undo, Redo, Select All, Comment, Clipboard) ---
+nnoremap <C-z> u
+inoremap <C-z> <Esc>ua
+nnoremap <C-y> <C-r>
+inoremap <C-y> <Esc><C-r>a
+nnoremap <C-a> ggVG
+nmap <C-_> gcc
+vmap <C-_> gc
+nmap <C-/> gcc
+vmap <C-/> gc
+vnoremap <C-c> :w !xclip -selection clipboard<CR><CR>
+nnoremap <C-v> :r !xclip -o -selection clipboard<CR>
+nnoremap <leader>v <C-v>
+
+" --- Move Lines Up / Down (Alt + Up/Down like VS Code, or Visual J/K) ---
+nnoremap <A-Down> :m .+1<CR>==
+nnoremap <A-Up>   :m .-2<CR>==
+vnoremap <A-Down> :m '>+1<CR>gv=gv
+vnoremap <A-Up>   :m '<-2<CR>gv=gv
+vnoremap J :m '>+1<CR>gv=gv
+vnoremap K :m '<-2<CR>gv=gv
+
+" --- Tabs / Buffers & Window Splits ---
+nnoremap <Tab>     :bnext<CR>
+nnoremap <S-Tab>   :bprevious<CR>
+nnoremap <C-h>     <C-w>h
+nnoremap <C-j>     <C-w>j
+nnoremap <C-k>     <C-w>k
+nnoremap <C-l>     <C-w>l
+nnoremap <A-Left>  <C-w>h
+nnoremap <A-Right> <C-w>l
+
+" --- Build, Run, Debug, Format & Terminal ---
+nnoremap <F5> :call <SID>BuildProject(1)<CR>
+nnoremap <F6> :call <SID>BuildProject(0)<CR>
+nnoremap <F7> :call <SID>StartGdbDebug()<CR>
+nnoremap <leader>m :%!clang-format --style=LLVM<CR>
+nnoremap <leader>t :botright terminal ++rows=14<CR>
+nnoremap <C-\>     :botright terminal ++rows=14<CR>
+
+" Better popup menu, Ctrl+Space manual trigger & vsnip expand/jump
+let g:vsnip_snippet_dir = expand('~/.vsnip')
+inoremap <silent> <C-Space> <C-\><C-o>:call lsp#completion#LspComplete(v:true)<CR>
+inoremap <silent> <C-@>     <C-\><C-o>:call lsp#completion#LspComplete(v:true)<CR>
+imap <expr> <Tab>   pumvisible() ? "\<C-n>" : vsnip#available(1)  ? '<Plug>(vsnip-expand-or-jump)' : "\<Tab>"
+smap <expr> <Tab>   vsnip#available(1)  ? '<Plug>(vsnip-expand-or-jump)' : "\<Tab>"
+imap <expr> <S-Tab> pumvisible() ? "\<C-p>" : vsnip#jumpable(-1) ? '<Plug>(vsnip-jump-prev)' : "\<S-Tab>"
+smap <expr> <S-Tab> vsnip#jumpable(-1) ? '<Plug>(vsnip-jump-prev)' : "\<S-Tab>"
+inoremap <expr> <CR> pumvisible() ? "\<C-y>" : "\<CR>"
